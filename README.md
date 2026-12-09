@@ -155,3 +155,17 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 <div align="center">
   <p>Built with ❤️ for a healthier future</p>
 </div>
+
+## Backend URL and regression checks
+
+Copy `.env.example` to `.env.local`. The browser prediction and image-upload
+screens use `NEXT_PUBLIC_API_BASE_URL`, defaulting to `http://localhost:8001`
+for development. Set a reachable HTTPS FastAPI origin **before building** a
+deployed frontend and configure backend CORS for that frontend. Rebuild when
+changing this value. Do not put API secrets in `NEXT_PUBLIC_*` variables.
+
+With Node 22 or newer, run `npm ci`, `npm test` and `npx tsc --noEmit`.
+`npm run lint` invokes the ESLint CLI supported by the installed Next.js version.
+The notebook route exposes only the eight bundled educational notebooks.
+See [review findings](docs/PORTFOLIO_REVIEW.md) for remaining deployment issues
+and the limits of the current validation.

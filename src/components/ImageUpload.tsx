@@ -1,5 +1,6 @@
 'use client';
 
+import { BACKEND_URL } from '@/lib/backend';
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaCloudUploadAlt, FaImage, FaTrash } from 'react-icons/fa';
@@ -109,7 +110,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         formData.append('prompt', customPrompt);
       }
 
-      const response = await fetch(`http://localhost:8001/image/${diseaseType}`, {
+      const response = await fetch(`${BACKEND_URL}/image/${diseaseType}`, {
         method: 'POST',
         body: formData,
       });

@@ -1,42 +1,37 @@
-import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
+import type { NextRequest } from 'next/server.js';
+import { NextResponse } from 'next/server.js';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
+// Only the educational notebooks shipped with this application are public.
+const NOTEBOOKS = new Set([
+  'breast_cancer_analysis.ipynb',
+  'diabetes_analysis.ipynb',
+  'disease_prediction.ipynb',
+  'heart_disease_analysis.ipynb',
+  'kidney_disease_analysis.ipynb',
+  'liver_disease_analysis.ipynb',
+  'lung_cancer_analysis.ipynb',
+  'parkinsons_analysis.ipynb',
+]);
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   context: { params: Promise<{ filename: string }> }
 ) {
+  const { filename } = await context.params;
+  if (!NOTEBOOKS.has(filename)) {
+    return NextResponse.json({ error: 'Notebook not found' }, { status: 404 });
+  }
   try {
-    // Resolve the params promise
-    const params = await context.params;
-    
-    // Get the filename from params
-    const filename = params.filename;
-    
-    // Build the path to the notebook file
     const notebookPath = path.join(process.cwd(), 'Notebook', filename);
-    
-    // Check if the file exists
-    if (!fs.existsSync(notebookPath)) {
-      return new NextResponse(
-        JSON.stringify({ error: `Notebook file ${filename} not found` }),
-        { status: 404, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
-    
-    // Read the notebook file
-    const notebookContent = fs.readFileSync(notebookPath, 'utf-8');
-    
-    // Parse the notebook content to ensure it's valid JSON
-    const notebookData = JSON.parse(notebookContent);
-    
-    // Return the notebook data
-    return NextResponse.json(notebookData);
+    const notebook = JSON.parse(await readFile(notebookPath, 'utf8'));
+    return NextResponse.json(notebook);
   } catch (error) {
-    console.error('Error serving notebook:', error);
-    return new NextResponse(
-      JSON.stringify({ error: 'Failed to serve notebook file' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
+    if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      return NextResponse.json({ error: 'Notebook not found' }, { status: 404 });
+    }
+    console.error('Error serving notebook');
+    return NextResponse.json({ error: 'Failed to serve notebook file' }, { status: 500 });
   }
 }

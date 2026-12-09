@@ -1,5 +1,6 @@
 'use client';
 
+import { BACKEND_URL } from '@/lib/backend';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -83,7 +84,7 @@ export default function DiabetesPage() {
     setError(null);
 
     try {
-      const response = await fetch('http://localhost:8001/predict/diabetes', {
+      const response = await fetch(`${BACKEND_URL}/predict/diabetes`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

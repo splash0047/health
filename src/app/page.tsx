@@ -1,5 +1,6 @@
 'use client';
 
+import { BACKEND_URL } from '@/lib/backend';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -175,7 +176,7 @@ export default function HomePage() {
     setIsLoading(true);
     try {
       console.log("Sending symptoms:", selectedSymptoms);  
-      const response = await fetch('http://localhost:8001/predict/general', {
+      const response = await fetch(`${BACKEND_URL}/predict/general`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

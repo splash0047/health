@@ -1,5 +1,6 @@
 'use client';
 
+import { BACKEND_URL } from '@/lib/backend';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -99,7 +100,7 @@ export default function HeartDiseasePage() {
         [key]: parseFloat(value)
       }), {});
 
-      const response = await fetch('http://localhost:8001/predict/heart', {
+      const response = await fetch(`${BACKEND_URL}/predict/heart`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
