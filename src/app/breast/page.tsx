@@ -1,5 +1,6 @@
 'use client';
 
+import { BACKEND_URL } from '@/lib/backend';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -92,7 +93,7 @@ export default function BreastCancerPage() {
         [key]: value === '' ? 0 : parseFloat(value)
       }), {});
 
-      const response = await fetch('http://localhost:8001/predict/breast', {
+      const response = await fetch(`${BACKEND_URL}/predict/breast`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

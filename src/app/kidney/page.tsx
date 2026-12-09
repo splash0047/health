@@ -1,5 +1,6 @@
 'use client';
 
+import { BACKEND_URL } from '@/lib/backend';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -186,7 +187,7 @@ export default function KidneyPage() {
       console.log('Transformed data:', transformedData);
       console.log('Sending data to API:', JSON.stringify(transformedData, null, 2));
 
-      const response = await fetch('http://localhost:8001/predict/kidney', {
+      const response = await fetch(`${BACKEND_URL}/predict/kidney`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

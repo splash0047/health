@@ -1,5 +1,6 @@
 'use client';
 
+import { BACKEND_URL } from '@/lib/backend';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
@@ -147,7 +148,7 @@ export default function LiverDiseasePage() {
         albumin_globulin_ratio: parseFloat(formData.albumin_globulin_ratio)
       };
 
-      const response = await fetch('http://localhost:8001/predict/liver', {
+      const response = await fetch(`${BACKEND_URL}/predict/liver`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
